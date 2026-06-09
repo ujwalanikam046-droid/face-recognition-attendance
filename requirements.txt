@@ -1,0 +1,8 @@
+Flask
+opencv-python
+numpy
+pillow
+mysql-connector-python
+python-dotenv
+Flask-Login
+pandas

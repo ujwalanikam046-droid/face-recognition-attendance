@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Attendance Records</h2>
+
+<table class="table table-bordered">
+
+<tr>
+    <th>Name</th>
+    <th>Roll No</th>
+    <th>Date Time</th>
+</tr>
+
+{% for row in records %}
+
+<tr>
+    <td>{{ row.full_name }}</td>
+    <td>{{ row.roll_no }}</td>
+    <td>{{ row.attendance_time }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

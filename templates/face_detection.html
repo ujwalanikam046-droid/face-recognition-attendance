@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Face Attendance System</h2>
+
+<video id="video" width="600" autoplay></video>
+<canvas id="canvas" style="display:none;"></canvas>
+
+<br><br>
+
+<button onclick="capture()" class="btn btn-success">
+    Mark Attendance
+</button>
+
+<p id="status"></p>
+
+<script>
+
+const video = document.getElementById("video");
+const status = document.getElementById("status");
+
+navigator.mediaDevices.getUserMedia({ video: true })
+.then(stream => {
+    video.srcObject = stream;
+});
+
+function capture() {
+
+    const canvas = document.getElementById("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0);
+
+    const image = canvas.toDataURL("image/jpeg");
+
+    status.innerText = "Processing...";
+
+    fetch("/recognize", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ image: image })
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        if(data.status === "success"){
+            status.innerText = "✅ Attendance Marked: " + data.name;
+        }
+        else if(data.status === "no_face"){
+            status.innerText = "⚠️ No Face Detected";
+        }
+        else {
+            status.innerText = "❌ Face Not Recognized";
+        }
+
+    });
+
+}
+
+</script>
+
+{% endblock %}
